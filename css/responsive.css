@@ -1,0 +1,212 @@
+/* ===========================================
+   responsive.css - レスポンシブ & 拡張アニメ
+   =========================================== */
+
+/* ===== PC (横長, ≥900px) ===== */
+@media (min-width: 900px) {
+  :root {
+    --card-w: 100px;
+    --card-h: 140px;
+    --tab-overlap-up: 32px;
+    --tab-overlap-down: 18px;
+    --pile-gap: 14px;
+  }
+  .game-board {
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 20px;
+  }
+  .game-title { font-size: 64px; }
+  .menu-buttons { width: 320px; margin: 0 auto 30px; }
+  .panel { max-width: 700px; margin: 0 auto; width: 100%; }
+  .icon-btn { width: 42px; height: 42px; font-size: 20px; }
+  .status { gap: 28px; font-size: 14px; }
+}
+
+/* ===== タブレット (600-899px) ===== */
+@media (min-width: 600px) and (max-width: 899px) {
+  :root {
+    --card-w: 86px;
+    --card-h: 120px;
+    --tab-overlap-up: 28px;
+    --tab-overlap-down: 16px;
+  }
+}
+
+/* ===== スマホ縦 (≤599px) ===== */
+@media (max-width: 599px) {
+  :root {
+    --pile-gap: 5px;
+    --tab-overlap-up: 22px;
+    --tab-overlap-down: 12px;
+  }
+  .game-header {
+    padding: 6px 8px;
+    gap: 4px;
+  }
+  .status {
+    gap: 8px;
+    font-size: 11px;
+  }
+  .status-item span:last-child { font-size: 13px; }
+  .status-item .lbl { font-size: 9px; }
+  .icon-btn {
+    width: 32px; height: 32px;
+    font-size: 14px;
+  }
+  .game-board { padding: 5px; gap: 8px; }
+  .game-title { font-size: 38px; letter-spacing: 2px; }
+}
+
+/* ===== スマホ縦・狭幅 (≤380px) ===== */
+@media (max-width: 380px) {
+  :root {
+    --pile-gap: 3px;
+    --tab-overlap-up: 18px;
+    --tab-overlap-down: 10px;
+  }
+  .icon-btn { width: 28px; height: 28px; font-size: 12px; }
+  .status { gap: 6px; }
+  .status-item span:last-child { font-size: 12px; }
+}
+
+/* ===== スマホ横 ===== */
+@media (max-height: 500px) and (orientation: landscape) {
+  :root {
+    --pile-gap: 6px;
+    --tab-overlap-up: 18px;
+    --tab-overlap-down: 11px;
+  }
+  .game-header {
+    padding: 4px 8px;
+  }
+  .status { gap: 12px; font-size: 11px; }
+  .icon-btn { width: 30px; height: 30px; font-size: 13px; }
+  .game-board { padding: 5px; gap: 6px; }
+}
+
+/* ===== 左利き (foundation を左に) ===== */
+body.lefty .top-row {
+  direction: rtl;
+}
+body.lefty .top-row > * { direction: ltr; }
+
+/* ===== アニメーションオフ ===== */
+body.no-anim *,
+body.no-anim *::before,
+body.no-anim *::after {
+  animation-duration: 0.001s !important;
+  animation-delay: 0s !important;
+  transition-duration: 0.001s !important;
+}
+
+/* ===== 追加: カード移動アニメ (より弾むように) ===== */
+.card.moving {
+  z-index: 500;
+  transition: transform .35s cubic-bezier(.25,1,.3,1.3),
+              top .35s cubic-bezier(.25,1,.3,1.3),
+              left .35s cubic-bezier(.25,1,.3,1.3);
+}
+
+/* スコア+表示 */
+.score-pop {
+  position: absolute;
+  pointer-events: none;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--accent);
+  text-shadow: 0 2px 6px rgba(0,0,0,.7),
+               0 0 14px rgba(255,213,74,.5);
+  animation: scorePop 1.1s cubic-bezier(.2,.8,.2,1) forwards;
+  z-index: 800;
+}
+@keyframes scorePop {
+  0%   { transform: translateY(0) scale(.8); opacity: 0; }
+  20%  { transform: translateY(-8px) scale(1.2); opacity: 1; }
+  100% { transform: translateY(-60px) scale(1); opacity: 0; }
+}
+
+/* 揺れアニメ (無効移動) */
+.shake { animation: shake .4s cubic-bezier(.4,0,.2,1); }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%      { transform: translateX(-8px) rotate(-2deg); }
+  30%      { transform: translateX(8px) rotate(2deg); }
+  50%      { transform: translateX(-6px) rotate(-1deg); }
+  70%      { transform: translateX(6px) rotate(1deg); }
+  90%      { transform: translateX(-2px); }
+}
+
+/* 自動完成中のカード飛び */
+.card.auto-fly {
+  transition: transform .4s cubic-bezier(.5,0,.5,1.4),
+              top .4s cubic-bezier(.5,0,.5,1.4),
+              left .4s cubic-bezier(.5,0,.5,1.4);
+  z-index: 700;
+}
+
+/* スターズ背面 */
+.back-stars .face-back::after {
+  content: "";
+  background:
+    radial-gradient(circle at 25% 25%, #fff 1.5px, transparent 2.5px),
+    radial-gradient(circle at 75% 35%, #fff 1.5px, transparent 2.5px),
+    radial-gradient(circle at 50% 60%, #fff 1.5px, transparent 2.5px),
+    radial-gradient(circle at 30% 80%, #fff 1.5px, transparent 2.5px),
+    radial-gradient(circle at 70% 75%, #fff 1.5px, transparent 2.5px);
+  border: 2px solid rgba(255,255,255,.3);
+}
+
+/* 強調ヒント */
+.pile.hint-target {
+  animation: hintPulse 1s ease-in-out 3;
+}
+
+/* リップル効果 */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255,213,74,.4);
+  pointer-events: none;
+  transform: scale(0);
+  animation: ripple .7s ease-out forwards;
+  z-index: 999;
+}
+@keyframes ripple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* スパークル */
+.sparkle {
+  position: absolute;
+  pointer-events: none;
+  width: 8px; height: 8px;
+  background: radial-gradient(circle, #fff, rgba(255,213,74,.8) 50%, transparent);
+  border-radius: 50%;
+  z-index: 900;
+  animation: sparkle .8s ease-out forwards;
+}
+@keyframes sparkle {
+  0%   { transform: scale(0) rotate(0); opacity: 1; }
+  50%  { transform: scale(1.5) rotate(180deg); opacity: 1; }
+  100% { transform: scale(0) rotate(360deg); opacity: 0; }
+}
+
+/* 安全領域 (iPhone notch) */
+@supports (padding: max(0px)) {
+  .game-header { padding-top: max(8px, env(safe-area-inset-top)); }
+  .sub-header  { padding-top: max(12px, env(safe-area-inset-top)); }
+  body { padding-bottom: env(safe-area-inset-bottom); }
+}
+
+/* ===== 大きめのカード文字を可能な範囲で確保 ===== */
+/* CSSコンテナクエリ非対応ブラウザ用フォールバック */
+@supports not (container-type: inline-size) {
+  .card-corner .rank { font-size: clamp(13px, 3.4vw, 24px) !important; }
+  .card-corner .suit { font-size: clamp(11px, 2.8vw, 20px) !important; }
+  .card-center { font-size: clamp(24px, 7vw, 56px) !important; }
+}
